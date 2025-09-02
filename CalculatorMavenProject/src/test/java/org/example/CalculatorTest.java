@@ -1,6 +1,11 @@
 package org.example;
 
 import org.junit.jupiter.api.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -31,11 +36,38 @@ class CalculatorTest {
     }
     @Test
     void integerSubtraction(){
+        //arrange
         Calculator calculator=new Calculator();
-        int result=calculator.integerSubtraction(10,3);
-        assertEquals(7,result);
+        int minuend=33;
+        int subtrahend=10;
+        int expectedResult=23;
+
+        //act
+        int result=calculator.integerSubtraction(minuend,subtrahend);
+
+        assertEquals(expectedResult,result);
+
+    }
+
+    //creating parameterized tests
+    @ParameterizedTest
+    @MethodSource("integerSubtractionParameters")
+    void integerSubtractionParameterized(int minuend,int subtrahend,int expectedResult){
+        Calculator calculator=new Calculator();
+        int result=calculator.integerSubtraction(minuend,subtrahend);
+        assertEquals(expectedResult,result);
+    }
+
+    private static Stream<Arguments>integerSubtractionParameters(){
+
+        return Stream.of(
+                Arguments.of(1, 3, -2),
+                Arguments.of(5, 2, 3),
+                Arguments.of(10, 10, 0)
+        );
+    }
 
     }
 
 
-}
+
